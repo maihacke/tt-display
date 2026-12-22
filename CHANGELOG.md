@@ -2,7 +2,7 @@
 
 Versions follow semantic versioning. Below 1.0 anything may still change.
 
-## Unreleased
+## 0.4.0 - 2026-12-22
 - New designs: halo, orbit and loop, light going round like lit case fans.
 - All designs: "°C" is part of the labels; the temperatures are bare numbers.
 - TT Display Settings: update button when a newer release exists.
