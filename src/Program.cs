@@ -48,8 +48,7 @@ if (Opt("--preview") is { } file)
 
 using var running = Settings.MarkRunning();
 Settings.TakeStopRequest();                      // forget a request made while nothing was running
-using var display = new Display();
-display.StartStream(brightness);
+using var display = new Display();              // opened by Connect()
 
 CpuSensor? cpuSensor = null;
 if (!args.Contains("--no-cpu"))
@@ -69,6 +68,30 @@ using var onTerm = PosixSignalRegistration.Create(PosixSignal.SIGTERM, ctx => { 
 using var onClose = PosixSignalRegistration.Create(PosixSignal.SIGHUP, ctx => { ctx.Cancel = true; Dark(); stop.Cancel(); });
 using var power = new PowerWatcher(Dark, () => resumed = true);
 var session = new SessionWatcher(Dark);
+
+// Opens the display and starts the stream. Unplugged or not there yet: waits for it, until asked to stop.
+void Connect()
+{
+    var waiting = false;
+    while (!stop.IsCancellationRequested)
+    {
+        try
+        {
+            display.Reopen();
+            display.StartStream(brightness);
+            if (waiting) Console.WriteLine($"{DateTime.Now:HH:mm:ss}  display connected");
+            return;
+        }
+        catch (Exception e) when (e is IOException or TimeoutException or UnauthorizedAccessException)
+        {
+            if (!waiting) Console.WriteLine($"{DateTime.Now:HH:mm:ss}  waiting for the display: {e.Message}");
+            waiting = true;
+        }
+        if (Settings.TakeStopRequest()) stop.Cancel();
+        else stop.Token.WaitHandle.WaitOne(2000);
+    }
+}
+Connect();
 
 var sensors = new Thread(() =>
 {
@@ -115,7 +138,7 @@ var next = TimeSpan.Zero;
 var step = TimeSpan.FromSeconds(1.0 / fps);
 while (!stop.IsCancellationRequested && (seconds == 0 || clock.Elapsed.TotalSeconds < seconds))
 {
-    if (resumed) { Thread.Sleep(2000); display.Reopen(); display.StartStream(brightness); resumed = paused = false; }
+    if (resumed) { Thread.Sleep(2000); Connect(); resumed = paused = false; }
     if (paused) { Thread.Sleep(200); continue; }
     if (wanted != current || (gifChanged && current == "gif"))   // switched here, on the only thread that draws
     {
@@ -139,7 +162,7 @@ while (!stop.IsCancellationRequested && (seconds == 0 || clock.Elapsed.TotalSeco
     catch (Exception e) when (e is IOException or TimeoutException or ObjectDisposedException)
     {
         Console.WriteLine($"{DateTime.Now:HH:mm:ss}  write failed, reconnecting: {e.Message}");
-        display.Reopen(); display.StartStream(brightness); continue;
+        Connect(); continue;
     }
     sent++;
     maxGap = Math.Max(maxGap, (clock.Elapsed - lastFrame).TotalMilliseconds);

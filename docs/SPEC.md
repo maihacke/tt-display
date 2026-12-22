@@ -20,6 +20,7 @@ Each requirement has a check. Status: ok / open / untested.
 | S14 | Designs reactor, aquarium, synthwave, warp, pulse, christmas show CPU and liquid temperature, speed follows CPU heat without jumps; S5 and S6 hold with each | previews of `tools\qa.ps1`; render time and memory in the log; look at the display | previews, 20 fps and memory ok; jumps not measured |
 | S15 | "Choose GIF..." takes over a GIF, preview and display show it without a restart | choose a file | ok (dialog); not checked on the display |
 | S16 | A colour variant applies to every design but the GIF (no picker there), at once, undone by Cancel | previews of all combinations; choose in the dialog | ok (previews, dialog) |
+| S17 | An unplugged display, or one missing at start, is waited for; the picture returns by itself when it is connected | unplug for 30 s, plug in again; look at the log and the display | ok at start-up (waited, connected, recovered one failed write); unplugging while running untested |
 
 The log line every 5 s is the measuring instrument: `fps`, `acks/s` (frames the display accepted), `max gap`.
 

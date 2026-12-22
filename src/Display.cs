@@ -8,8 +8,6 @@ sealed class Display : IDisposable
     HidStream _ctl = null!, _out = null!, _ack = null!;   // _ack: second handle to read the per-frame replies
     readonly object _lock = new();
 
-    public Display() => Open();
-
     void Open()
     {
         HidStream? ctl = null, output = null, ack = null;
