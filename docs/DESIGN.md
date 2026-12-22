@@ -11,9 +11,10 @@ One page. Why something is so: `docs/adr/`. What it must do: `docs/SPEC.md`. USB
 |---|---|
 | `Program.cs` | options, threads, frame loop, log |
 | `Display.cs` | the only code that talks to the device |
-| `Designs.cs`, `Silk.cs`, `Simple.cs`, `Creative.cs`, `Christmas.cs`, `Dials.cs` | `IDesign`, the list of designs; the only code that draws |
+| `Designs.cs`, `Silk.cs`, `Simple.cs`, `Creative.cs`, `Christmas.cs`, `Dials.cs`, `Rings.cs` | `IDesign`, the list of designs; the only code that draws |
 | `Palette.cs` | colour variants |
 | `Settings.cs`, `ConfigDialog.cs` | chosen design and colours (files), `--config` dialog, autostart switch |
+| `Update.cs` | newer release on GitHub: check, download, start its setup (settings window only) |
 | `CpuSensor.cs` | CPU temperature |
 | `PowerWatcher.cs`, `SessionWatcher.cs` | sleep, logoff, shutdown |
 

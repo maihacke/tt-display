@@ -6,7 +6,10 @@ Uses about 25-40 MB of RAM and 2 % CPU (on a 16-thread processor).
 
 ![The designs, shown round as on the cooler](docs/designs.png)
 
-A twelfth design shows your own GIF behind the temperatures.
+A fifteenth design shows your own GIF behind the temperatures.
+
+Every design except the GIF one also comes in colour variants: its own colours (design default), purple and orange,
+purple only, ocean blue, ember red and toxic green. Choose one in "TT Display Settings".
 
 ## Tested hardware
 | | |
@@ -48,24 +51,25 @@ The program is not signed, so Windows may warn about it.
 | CPU temperature shows `--` | Install PawnIO, then run the setup again |
 | The picture flickers or does not change | Close TT RGB Plus |
 
-**Update:** run the `setup.ps1` of the new version; your settings stay.
+**Update:** when a newer release exists, "TT Display Settings" shows an update button that downloads and installs it.
+Or run the `setup.ps1` of the new version yourself. Your settings stay.
 **Uninstall:** Windows Settings, "Installed apps", TT Display (or `setup.ps1 uninstall`).
 
 ## Settings
 Start menu, "TT Display Settings" (or `ttdisplay.exe --config`):
-- choose a design (shows on the cooler at once; OK keeps it, Cancel goes back), with preview: silk, CPU temperature gauge, needle dial, twin arcs, rising bars, animated GIF, reactor, aquarium, synthwave, warp, pulse, Christmas
+- choose a design (shows on the cooler at once; OK keeps it, Cancel goes back), with preview: silk, CPU temperature gauge, needle dial, twin arcs, rising bars, animated GIF, reactor, aquarium, synthwave, warp, pulse, Christmas, halo, orbit, loop
 - colour variant for every design but the GIF: design default (silk: purple and
   orange), purple and orange, purple only, ocean blue, ember red or toxic green
 - Start / Stop
 - start at logon on or off
-- the version number
+- the version number, and an update button when a newer release exists
 
 The GIF design shows your own GIF behind the temperatures: "Choose GIF..." in the settings window copies it to
 `%APPDATA%\ttdisplay\background.gif` (up to 20 MB and 1080 x 1080). No GIF is included.
 
 ## Command line
 `--rotate 180` (0/90/180/270, depending on how the cooler is mounted), `--fps 20`, `--brightness 100`,
-`--quality 80`, `--design silk|gauge|dial|arcs|bars|gif|reactor|aquarium|synthwave|warp|pulse|christmas`, `--no-cpu`, `--seconds N`, `--log file`,
+`--quality 80`, `--design silk|gauge|dial|arcs|bars|gif|reactor|aquarium|synthwave|warp|pulse|christmas|halo|orbit|loop`, `--no-cpu`, `--seconds N`, `--log file`,
 `--colors original|purple|violet|ocean|ember|green`,
 `--preview image.jpg` (renders a sample picture without the display), `--version`, `--config`.
 
@@ -93,7 +97,7 @@ MIT, see [LICENSE](LICENSE). Third-party components: [THIRD-PARTY.md](THIRD-PART
 | `docs/SPEC.md`, `docs/DESIGN.md`, `docs/adr/` | requirements, structure, decisions |
 | `docs/PROTOCOL.md` | notes on the USB protocol |
 | `AGENTS.md` | working rules for coding agents |
-| `src/Designs.cs`, `src/Silk.cs`, `src/Simple.cs`, `src/Creative.cs`, `src/Christmas.cs`, `src/Dials.cs`, `src/Palette.cs` | the designs |
+| `src/Designs.cs`, `src/Silk.cs`, `src/Simple.cs`, `src/Creative.cs`, `src/Christmas.cs`, `src/Dials.cs`, `src/Rings.cs`, `src/Palette.cs` | the designs |
 
 Do not flash the firmware from the vendor package; the tool does not need it.
 
