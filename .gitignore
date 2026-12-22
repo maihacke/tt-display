@@ -1,0 +1,8 @@
+# build output
+src/bin/
+src/obj/
+dist/
+# vendor packages, extracted installers, captures, logs, share archives
+pkg/
+work/
+*.zip
