@@ -55,7 +55,7 @@ The program is not signed, so Windows may warn about it.
 Start menu, "TT Display Settings" (or `ttdisplay.exe --config`):
 - choose a design (shows on the cooler at once; OK keeps it, Cancel goes back), with preview: silk, CPU temperature gauge, needle dial, twin arcs, rising bars, animated GIF, reactor, aquarium, synthwave, warp, pulse, Christmas
 - colour variant for every design but the GIF: design default (silk: purple and
-  orange), purple and orange, ocean blue, ember red or toxic green
+  orange), purple and orange, purple only, ocean blue, ember red or toxic green
 - Start / Stop
 - start at logon on or off
 - the version number
@@ -66,7 +66,7 @@ The GIF design shows your own GIF behind the temperatures: "Choose GIF..." in th
 ## Command line
 `--rotate 180` (0/90/180/270, depending on how the cooler is mounted), `--fps 20`, `--brightness 100`,
 `--quality 80`, `--design silk|gauge|dial|arcs|bars|gif|reactor|aquarium|synthwave|warp|pulse|christmas`, `--no-cpu`, `--seconds N`, `--log file`,
-`--colors original|purple|ocean|ember|green`,
+`--colors original|purple|violet|ocean|ember|green`,
 `--preview image.jpg` (renders a sample picture without the display), `--version`, `--config`.
 
 Run as administrator, otherwise the CPU temperature is missing. Ctrl+C ends the tool and darkens the display.

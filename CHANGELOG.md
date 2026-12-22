@@ -2,6 +2,9 @@
 
 Versions follow semantic versioning. Below 1.0 anything may still change.
 
+## Unreleased
+- Colour variant "Purple only".
+
 ## 0.2.2 - 2026-12-22
 - Fixed: the tool crashed when the display was unplugged for more than a few seconds; it now waits for it.
 

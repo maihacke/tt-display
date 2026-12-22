@@ -12,6 +12,7 @@ static class Palettes
     [
         ("original", "Design default"),
         ("purple", "Purple and orange"),
+        ("violet", "Purple only"),
         ("ocean", "Ocean blue"),
         ("ember", "Ember red"),
         ("green", "Toxic green"),
@@ -22,6 +23,7 @@ static class Palettes
     public static Palette? Resolve(string id) => id switch
     {
         "purple" => new(new(150, 75, 245), new(255, 135, 40), new(255, 65, 120)),
+        "violet" => new(new(150, 75, 245), new(215, 140, 255), new(225, 90, 255)),
         "ocean" => new(new(30, 120, 240), new(40, 225, 205), new(160, 255, 215)),
         "ember" => new(new(235, 30, 35), new(255, 150, 25), new(255, 220, 80)),
         "green" => new(new(40, 230, 110), new(190, 255, 40), new(255, 215, 40)),
