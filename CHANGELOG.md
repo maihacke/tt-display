@@ -2,7 +2,7 @@
 
 Versions follow semantic versioning. Below 1.0 anything may still change.
 
-## Unreleased
+## 0.2.1 - 2026-12-22
 - Setup: fixed endless new windows on non-English Windows (admin check used the English group name).
 - Setup: stays open when it has a note, such as a missing PawnIO driver.
 - README: installation explained step by step.
