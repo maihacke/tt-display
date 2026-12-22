@@ -12,9 +12,9 @@ function Check($name, [scriptblock]$run) {
 }
 Check 'build'   { dotnet build src -c Release -v quiet --nologo }
 Check 'render'  { Remove-Item work\qa-preview*.jpg -ErrorAction SilentlyContinue
-                  foreach ($d in 'silk', 'gauge', 'dial', 'arcs', 'bars', 'gif', 'reactor', 'aquarium', 'synthwave', 'warp', 'pulse', 'christmas') {
+                  foreach ($d in 'silk', 'gauge', 'dial', 'arcs', 'bars', 'gif', 'reactor', 'aquarium', 'synthwave', 'warp', 'pulse', 'christmas', 'halo', 'orbit', 'loop') {
                       dotnet run --project src -c Release --no-build -- --design $d --preview "$PWD\work\qa-preview-$d.jpg" }
-                  if (@(Get-ChildItem work\qa-preview*.jpg).Count -ne 12) { cmd /c exit 1 } }
+                  if (@(Get-ChildItem work\qa-preview*.jpg).Count -ne 15) { cmd /c exit 1 } }
 Check 'no jump (S7)' { $r = python tools\jumptest.py; $r
                   if ("$r" -match 'same temperature ([\d.]+), \+0\.4 degrees ([\d.]+)' -and [double]$matches[2] -lt 1.5 * [double]$matches[1]) { cmd /c exit 0 } else { cmd /c exit 1 } }
 if ($Load) {

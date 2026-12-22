@@ -120,9 +120,9 @@ sealed class Christmas : Moving
         }
 
         var label = Colors?.B ?? new SKColor(150, 190, 255);
-        Big(c, "CPU", 240, 92, 26, label);
-        Big(c, Num(r.Cpu) + "°", 248, 175, 100, SKColors.White);
-        Big(c, "LIQUID", 240, 286, 20, label);
-        Big(c, Num(r.Liquid, "0.0") + "°", 244, 340, 60, SKColors.White);
+        Big(c, "CPU °C", 240, 92, 26, label);
+        Big(c, Num(r.Cpu), 240, 175, 100, SKColors.White);
+        Big(c, "LIQUID °C", 240, 286, 20, label);
+        Big(c, Num(r.Liquid, "0.0"), 240, 340, 60, SKColors.White);
     }
 }

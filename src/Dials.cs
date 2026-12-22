@@ -57,10 +57,10 @@ sealed class Dial : Scaled
             Fill.Color = SKColors.White;
             c.DrawPath(pointer, Fill);
         }
-        Text(c, Num(r.Cpu) + "°", 240, 266, 112, SKColors.White);
-        Text(c, "CPU", 240, 312, 28, Grey);
-        Text(c, Num(r.Liquid, "0.0") + "°", 240, 406, 40, Liquid);
-        Text(c, "liquid", 240, 436, 20, Grey);
+        Text(c, Num(r.Cpu), 240, 266, 112, SKColors.White);
+        Text(c, "CPU °C", 240, 312, 28, Grey);
+        Text(c, Num(r.Liquid, "0.0"), 240, 406, 40, Liquid);
+        Text(c, "liquid °C", 240, 436, 20, Grey);
     }
 }
 
@@ -83,9 +83,9 @@ sealed class Arcs : Scaled
         Dot(c, 135 + 270 * share, Heat(share));
         Arc(c, 171, 18, 270 * LiquidShare(r.Liquid), Liquid);
         Text(c, Num(r.Cpu), 240, 252, 132, SKColors.White);
-        Text(c, "CPU  °C", 240, 294, 26, Grey);
-        Text(c, Num(r.Liquid, "0.0") + "°", 240, 366, 44, Liquid);
-        Text(c, "LIQUID", 240, 436, 22, Grey);
+        Text(c, "CPU °C", 240, 294, 26, Grey);
+        Text(c, Num(r.Liquid, "0.0"), 240, 366, 44, Liquid);
+        Text(c, "LIQUID °C", 240, 436, 22, Grey);
     }
 
     static SKRect Circle(float r) => new(240 - r, 240 - r, 240 + r, 240 + r);
@@ -117,12 +117,12 @@ sealed class Bars : Scaled
             Fill.Color = u <= share ? Heat(u) : Dim;
             c.DrawRoundRect(new SKRect(x, 178 - 18 - 88 * MathF.Pow(u, 1.7f), x + 9, 178), 4, 4, Fill);
         }
-        Text(c, Num(r.Cpu) + "°", 240, 305, 124, SKColors.White);
-        Text(c, "CPU", 240, 348, 28, Grey);
+        Text(c, Num(r.Cpu), 240, 305, 124, SKColors.White);
+        Text(c, "CPU °C", 240, 348, 28, Grey);
         Fill.Color = Dim;
         c.DrawRoundRect(new SKRect(120, 366, 360, 378), 6, 6, Fill);
         Fill.Color = Liquid;
         c.DrawRoundRect(new SKRect(120, 366, 120 + 240 * LiquidShare(r.Liquid), 378), 6, 6, Fill);
-        Text(c, $"liquid {Num(r.Liquid, "0.0")}°", 240, 423, 32, Liquid);
+        Text(c, $"liquid °C  {Num(r.Liquid, "0.0")}", 240, 423, 32, Liquid);
     }
 }

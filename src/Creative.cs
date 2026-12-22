@@ -85,10 +85,10 @@ sealed class Reactor : Moving
                    [main.WithAlpha((byte)(70 + 40 * MathF.Sin(r.T * (2 + 4 * heat)))), main.WithAlpha(0)], SKShaderTileMode.Clamp) })
             c.DrawCircle(240, 240, 118, core);
 
-        Big(c, "CPU", 240, 178, 28, main);
-        Big(c, Num(r.Cpu) + "°", 252, 262, 100, SKColors.White);
-        Big(c, Num(r.Liquid, "0.0") + "°", 240, 325, 44, fluid);
-        Big(c, "LIQUID", 240, 438, 24, fluid);
+        Big(c, "CPU °C", 240, 178, 28, main);
+        Big(c, Num(r.Cpu), 240, 262, 100, SKColors.White);
+        Big(c, Num(r.Liquid, "0.0"), 240, 325, 44, fluid);
+        Big(c, "LIQUID °C", 240, 438, 24, fluid);
     }
 }
 
@@ -154,10 +154,10 @@ sealed class Aquarium : Moving
         p.Color = SKColors.White; c.DrawCircle(fx + 12 * dir, fy - 4, 4, p);
         p.Color = SKColors.Black; c.DrawCircle(fx + 13 * dir, fy - 4, 2, p);
 
-        Big(c, "CPU", 240, 74, 30, Colors?.B ?? new SKColor(150, 190, 255));
-        Big(c, Num(r.Cpu) + "°", 250, 180, 118, SKColors.White);
-        Big(c, Num(r.Liquid, "0.0") + "°", 244, 325, 82, SKColors.White);
-        Big(c, "LIQUID", 240, 362, 24, new SKColor(215, 235, 255));
+        Big(c, "CPU °C", 240, 74, 30, Colors?.B ?? new SKColor(150, 190, 255));
+        Big(c, Num(r.Cpu), 240, 180, 118, SKColors.White);
+        Big(c, Num(r.Liquid, "0.0"), 240, 325, 82, SKColors.White);
+        Big(c, "LIQUID °C", 240, 362, 24, new SKColor(215, 235, 255));
     }
 }
 
@@ -207,10 +207,10 @@ sealed class Synthwave : Moving
         p.Color = cyan; p.StrokeWidth = 3;
         c.DrawLine(0, Horizon, 480, Horizon, p);
 
-        Big(c, "CPU", 240, 72, 28, cyan);
-        Big(c, Num(r.Cpu) + "°", 250, 196, 132, SKColors.White);
-        Big(c, Num(r.Liquid, "0.0") + "°", 244, 390, 80, cyan);
-        Big(c, "LIQUID", 240, 428, 24, SKColors.White);
+        Big(c, "CPU °C", 240, 72, 28, cyan);
+        Big(c, Num(r.Cpu), 240, 196, 132, SKColors.White);
+        Big(c, Num(r.Liquid, "0.0"), 240, 390, 80, cyan);
+        Big(c, "LIQUID °C", 240, 428, 24, SKColors.White);
     }
 }
 
@@ -244,12 +244,12 @@ sealed class Warp : Moving
             c.DrawCircle(240, 240, 190, shade);
 
         var tint = heat < .6f ? blue : orange;
-        Big(c, "CPU", 240, 118, 28, tint);
-        Big(c, Num(r.Cpu) + "°", 252, 258, 148, SKColors.White);
+        Big(c, "CPU °C", 240, 118, 28, tint);
+        Big(c, Num(r.Cpu), 240, 258, 148, SKColors.White);
         p.Style = SKPaintStyle.Stroke; p.StrokeWidth = 3; p.Color = tint;
         c.DrawLine(150, 286, 330, 286, p);
-        Big(c, Num(r.Liquid, "0.0") + "°", 244, 368, 72, violet);
-        Big(c, "LIQUID", 240, 408, 24, violet);
+        Big(c, Num(r.Liquid, "0.0"), 240, 368, 72, violet);
+        Big(c, "LIQUID °C", 240, 408, 24, violet);
     }
 }
 
@@ -290,9 +290,9 @@ sealed class Pulse : Moving
         p.Color = color.WithAlpha(80); c.DrawCircle(head, Y(head), 13, p);
         p.Color = SKColors.White; c.DrawCircle(head, Y(head), 5, p);
 
-        Big(c, "CPU", 240, 66, 28, color);
-        Big(c, Num(r.Cpu) + "°", 250, 168, 112, color);
-        Big(c, Num(r.Liquid, "0.0") + "°", 244, 392, 84, aqua);
-        Big(c, "LIQUID", 240, 432, 24, aqua);
+        Big(c, "CPU °C", 240, 66, 28, color);
+        Big(c, Num(r.Cpu), 240, 168, 112, color);
+        Big(c, Num(r.Liquid, "0.0"), 240, 392, 84, aqua);
+        Big(c, "LIQUID °C", 240, 432, 24, aqua);
     }
 }

@@ -27,6 +27,9 @@ static class Designs
         ("warp", "Warp - starfield", () => new Warp()),
         ("pulse", "Pulse - heart monitor", () => new Pulse()),
         ("christmas", "Christmas - lights and reindeer", () => new Christmas()),
+        ("halo", "Halo - ring of light", () => new Halo()),
+        ("orbit", "Orbit - two lights chasing", () => new Orbit()),
+        ("loop", "Loop - one light", () => new Loop()),
     ];
 
     public static (string Id, string Name, Func<IDesign> Create) Find(string? id)

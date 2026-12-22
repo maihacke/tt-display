@@ -141,10 +141,10 @@ sealed class Silk : IDesign
         using var plImg = SKImage.FromPixels(plPx);
         using var plasma = plImg.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, cubic, SKMatrix.CreateScale(2, 2));
         var inv = CultureInfo.InvariantCulture;
-        Digits(c, cpu?.ToString("0", inv) ?? "--", 200, 164, plasma, t);
-        Title(c, "CPU", 240, 56, t);
-        Digits(c, liquid?.ToString("0.0", inv) ?? "--", 150, 340, plasma, t);
-        Title(c, "LIQUID", 240, 252, t);
+        Digits(c, cpu?.ToString("0", inv) ?? "--", 176, 174, plasma, t);
+        Title(c, "CPU °C", 240, 60, t);
+        Digits(c, liquid?.ToString("0.0", inv) ?? "--", 128, 358, plasma, t);
+        Title(c, "LIQUID °C", 240, 276, t);
         c.Restore();
 
         c.Flush();
@@ -159,13 +159,7 @@ sealed class Silk : IDesign
     void Digits(SKCanvas c, string txt, float size, float cy, SKShader plasma, float t)
     {
         using var f = new SKFont(_face, size) { Edging = SKFontEdging.Antialias };
-        using var fu = new SKFont(_face, (int)(size * .34f)) { Edging = SKFontEdging.Antialias };
-        var gap = size * .05f;
-        var uw = fu.MeasureText("°C");
-        var w = f.MeasureText(txt);
-        var x0 = 240 - (gap + uw) / 2;
-        using var digits = f.GetTextPath(txt, new SKPoint(x0 - w / 2, Middle(f, cy)));
-        using var unit = fu.GetTextPath("°C", new SKPoint(x0 + w / 2 + gap, cy - size * .36f - fu.Metrics.Ascent));
+        using var digits = f.GetTextPath(txt, new SKPoint(240 - f.MeasureText(txt) / 2, Middle(f, cy)));
 
         using var blur = SKMaskFilter.CreateBlur(SKBlurStyle.Normal, 14);
         using var pad = new SKPaint { Color = new SKColor(6, 0, 14, 140), MaskFilter = blur, IsAntialias = true };
@@ -173,10 +167,7 @@ sealed class Silk : IDesign
         using var outline = new SKPaint { Color = new SKColor(10, 0, 20, 235), Style = SKPaintStyle.StrokeAndFill, StrokeWidth = 10, StrokeJoin = SKStrokeJoin.Round, IsAntialias = true };
         using var fill = new SKPaint { Shader = plasma, IsAntialias = true };
         foreach (var paint in new[] { pad, glow, outline, fill })
-        {
             c.DrawPath(digits, paint);
-            c.DrawPath(unit, paint);
-        }
     }
 
     static SKPoint PathPoint(SKPoint[] p, float s)
@@ -205,12 +196,13 @@ sealed class Silk : IDesign
         void Rect(float x0, float y0, float x1, float y1) => c.DrawRect(new SKRect(x0, y0, x1, y1), p);
 
         using var f = new SKFont(_faceLight, 37) { Edging = SKFontEdging.Antialias };
-        const float sp = 6;
-        var tw = label.Sum(ch => f.MeasureText(ch.ToString()) + sp) - sp;
+        const float sp = 3;
+        static float Gap(char ch) => ch == '°' ? 0 : sp;          // "°C" stays together
+        var tw = label.Sum(ch => f.MeasureText(ch.ToString()) + Gap(ch)) - sp;
         var gw = 50 + tw;
         var gx0 = cx - gw / 2;
 
-        if (label == "CPU")
+        if (label.StartsWith("CPU", StringComparison.Ordinal))
         {
             var ccx = gx0 + 21;
             float sl = gx0 - 8, sr = gx0 + gw + 8;
@@ -297,7 +289,7 @@ sealed class Silk : IDesign
             var s = ch.ToString();
             Stroke(new SKColor(10, 0, 20), 3); c.DrawText(s, tx, baseline, SKTextAlign.Left, f, p);
             Fill(new SKColor(255, 250, 255)); c.DrawText(s, tx, baseline, SKTextAlign.Left, f, p);
-            tx += f.MeasureText(s) + sp;
+            tx += f.MeasureText(s) + Gap(ch);
         }
 
         using var picture = rec.EndRecording();

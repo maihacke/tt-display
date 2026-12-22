@@ -76,11 +76,10 @@ sealed class Gauge : Drawn
         }
 
         Text(c, Num(r.Cpu), 240, 264, 112, SKColors.White);
-        Text(c, "°C", 344, 264, 30, SKColors.White);
         p.Color = ring; p.StrokeWidth = 3;
         c.DrawRoundRect(new SKRect(96, 304, 384, 362), 29, 29, p);
-        Text(c, $"Liquid  {Num(r.Liquid, "0.0")} °C", 240, 344, 30, SKColors.White);
-        Text(c, "CPU", 240, 429, 42, lit);
+        Text(c, $"Liquid °C  {Num(r.Liquid, "0.0")}", 240, 344, 30, SKColors.White);
+        Text(c, "CPU °C", 240, 429, 42, lit);
     }
 }
 
@@ -149,23 +148,19 @@ sealed class GifInfo : Drawn
         }
 
         using (var shade = new SKPaint { Color = SKColors.Black.WithAlpha(60) }) c.DrawRect(-20, -20, 520, 520, shade);
-        Label(c, "CPU", 76, Amber, false);
+        Label(c, "CPU °C", 76, Amber, false);
         Reading(c, Num(r.Cpu), 204);
         using (var line = new SKPaint { Color = SKColors.White.WithAlpha(130), IsAntialias = true })
             c.DrawRoundRect(new SKRect(150, 236, 330, 240), 2, 2, line);
         Reading(c, Num(r.Liquid, "0.0"), 354);
-        Label(c, "LIQUID", 400, Blue, true);
+        Label(c, "LIQUID °C", 400, Blue, true);
     }
 
-    /// <summary>Large number with a small raised unit, centred together.</summary>
+    /// <summary>Large number, centred.</summary>
     void Reading(SKCanvas c, string number, float baseline)
     {
         using var big = new SKFont(_bold, 118) { Edging = SKFontEdging.Antialias };
-        using var small = new SKFont(_bold, 44) { Edging = SKFontEdging.Antialias };
-        var width = big.MeasureText(number);
-        var x = 240 - (width + 4 + small.MeasureText("°C")) / 2;
-        Outlined(c, number, x, baseline, big, SKColors.White);
-        Outlined(c, "°C", x + width + 4, baseline - 46, small, SKColors.White);
+        Outlined(c, number, 240 - big.MeasureText(number) / 2, baseline, big, SKColors.White);
     }
 
     /// <summary>Icon and name, centred together: a thermometer for the CPU, a drop for the liquid.</summary>
