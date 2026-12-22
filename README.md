@@ -47,7 +47,6 @@ The program is not signed, so Windows may warn about it.
 |---|---|
 | CPU temperature shows `--` | Install PawnIO, then run the setup again |
 | The picture flickers or does not change | Close TT RGB Plus |
-| The setup keeps opening new windows (0.2.0 on non-English Windows) | Use a newer release |
 
 **Update:** run the `setup.ps1` of the new version; your settings stay.
 **Uninstall:** Windows Settings, "Installed apps", TT Display (or `setup.ps1 uninstall`).
