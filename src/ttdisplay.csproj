@@ -25,4 +25,9 @@
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- only the file name of the debug symbols in the exe, not the build folder with the user name in it -->
+    <LinkerArg Include="/PDBALTPATH:ttdisplay.pdb" />
+  </ItemGroup>
+
 </Project>

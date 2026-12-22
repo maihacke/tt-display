@@ -25,8 +25,12 @@ Before a phase, read its steps: `.claude/skills/<design|dev|qa>/SKILL.md` (plain
     .\tools\loadtest.ps1 -Priority High    # after changes to the frame loop or drawing
 Autostart or task settings changed: run `tools\install_task.ps1` elevated.
 That is the developer setup (the task runs `dist\`). Installed setup: `tools\setup.ps1 [install|uninstall]`
-(Program Files, asks for admin rights). Release: raise `<Version>` in `src/ttdisplay.csproj` (SemVer), add it to
-`CHANGELOG.md`, run `tools\package.ps1`.
+(Program Files, asks for admin rights).
+
+## Release
+Note changes under `## Unreleased` in `CHANGELOG.md`, commit, then:
+`tools\release.ps1 patch|minor|major` (version, checks, zip, private-content scan, commit and tag; local only), then
+`tools\release.ps1 publish` (push and GitHub release; asks first). **Only run `publish` after the user's explicit yes.**
 Rollback: `git checkout <commit> -- src tools`, build again.
 
 ## Guard rails

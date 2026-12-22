@@ -3,8 +3,10 @@
 Versions follow semantic versioning. Below 1.0 anything may still change.
 
 ## Unreleased
+- First published release.
 - New designs: needle dial, twin arcs, rising bars.
 - New layouts for the CPU temperature gauge and the GIF design.
+- The exe no longer contains the folder it was built in.
 
 ## 0.1.0 - 2026-12-22
 - TT Display Settings: design with preview, Start/Stop, autostart, version.
