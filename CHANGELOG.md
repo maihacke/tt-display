@@ -2,7 +2,7 @@
 
 Versions follow semantic versioning. Below 1.0 anything may still change.
 
-## Unreleased
+## 0.2.0 - 2026-12-22
 - First published release.
 - New designs: needle dial, twin arcs, rising bars.
 - New layouts for the CPU temperature gauge and the GIF design.
