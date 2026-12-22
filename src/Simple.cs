@@ -90,7 +90,13 @@ sealed class Gauge : Drawn
 /// </summary>
 sealed class GifInfo : Drawn
 {
-    static readonly SKColor Ink = new(235, 235, 235), Accent = new(255, 160, 30);
+    static readonly SKColor Ink = new(205, 205, 205), Amber = new(255, 170, 40), Blue = new(110, 200, 255);
+    readonly SKTypeface _bold = SKTypeface.FromFamilyName("Bahnschrift", SKFontStyle.Bold);
+    readonly SKPaint _shadow = new()
+    {
+        IsAntialias = true, Color = SKColors.Black.WithAlpha(210), Style = SKPaintStyle.StrokeAndFill, StrokeWidth = 6,
+        StrokeJoin = SKStrokeJoin.Round, MaskFilter = SKMaskFilter.CreateBlur(SKBlurStyle.Normal, 3),
+    };
     readonly SKData? _data;
     readonly SKCodec? _codec;
     readonly SKBitmap? _frame;
@@ -142,48 +148,46 @@ sealed class GifInfo : Drawn
             c.DrawImage(image, from, new SKRect(-20, -20, 500, 500), new SKSamplingOptions(SKFilterMode.Linear));
         }
 
-        using (var shade = new SKPaint { Color = SKColors.Black.WithAlpha(90) }) c.DrawRect(-20, -20, 520, 520, shade);
-        Label(c, "CPU", 169, false);
-        Reading(c, Num(r.Cpu), 225);
-        using (var line = new SKPaint { Color = Ink.WithAlpha(120), StrokeWidth = 2 }) c.DrawLine(160, 242, 320, 242, line);
-        Reading(c, Num(r.Liquid, "0.0"), 302);
-        Label(c, "LIQUID", 330, true);
+        using (var shade = new SKPaint { Color = SKColors.Black.WithAlpha(60) }) c.DrawRect(-20, -20, 520, 520, shade);
+        Label(c, "CPU", 76, Amber, false);
+        Reading(c, Num(r.Cpu), 204);
+        using (var line = new SKPaint { Color = SKColors.White.WithAlpha(130), IsAntialias = true })
+            c.DrawRoundRect(new SKRect(150, 236, 330, 240), 2, 2, line);
+        Reading(c, Num(r.Liquid, "0.0"), 354);
+        Label(c, "LIQUID", 400, Blue, true);
     }
 
-    /// <summary>Number with a small unit, centred together, with a shadow so it reads over any picture.</summary>
+    /// <summary>Large number with a small raised unit, centred together.</summary>
     void Reading(SKCanvas c, string number, float baseline)
     {
-        using var big = new SKFont(Face, 56);
-        using var small = new SKFont(Face, 23);
+        using var big = new SKFont(_bold, 118) { Edging = SKFontEdging.Antialias };
+        using var small = new SKFont(_bold, 44) { Edging = SKFontEdging.Antialias };
         var width = big.MeasureText(number);
-        var x = 240 - (width + 3 + small.MeasureText("°C")) / 2;
-        foreach (var (d, color) in new[] { (2f, SKColors.Black.WithAlpha(150)), (0f, Ink) })
-        {
-            Text(c, number, x + d, baseline + d, 56, color, SKTextAlign.Left);
-            Text(c, "°C", x + width + 3 + d, baseline + d, 23, color, SKTextAlign.Left);
-        }
+        var x = 240 - (width + 4 + small.MeasureText("°C")) / 2;
+        Outlined(c, number, x, baseline, big, SKColors.White);
+        Outlined(c, "°C", x + width + 4, baseline - 46, small, SKColors.White);
     }
 
     /// <summary>Icon and name, centred together: a thermometer for the CPU, a drop for the liquid.</summary>
-    void Label(SKCanvas c, string name, float cy, bool drop)
+    void Label(SKCanvas c, string name, float cy, SKColor color, bool drop)
     {
-        using var f = new SKFont(Face, 22);
-        var x = 240 - (22 + f.MeasureText(name)) / 2;
-        using var p = new SKPaint { IsAntialias = true, Color = Accent };
-        if (drop)
-        {
-            using var shape = SKPath.ParseSvgPathData(FormattableString.Invariant(
-                $"M {x + 7} {cy - 12} L {x + 15} {cy + 3} A 9 9 0 1 1 {x - 1} {cy + 3} Z"));
-            c.DrawPath(shape, p);
-        }
-        else
-        {
-            c.DrawCircle(x + 7, cy + 6, 7, p);
-            c.DrawRoundRect(new SKRect(x + 3, cy - 13, x + 11, cy + 6), 4, 4, p);
-        }
-        Text(c, name, x + 24, cy + 10, 22, SKColors.Black.WithAlpha(170), SKTextAlign.Left);
-        Text(c, name, x + 22, cy + 8, 22, Accent, SKTextAlign.Left);
+        using var f = new SKFont(_bold, 34) { Edging = SKFontEdging.Antialias };
+        var x = 240 - (34 + f.MeasureText(name)) / 2;
+        using var icon = SKPath.ParseSvgPathData(drop
+            ? FormattableString.Invariant($"M {x + 10} {cy - 18} L {x + 20} {cy + 3} A 11 11 0 1 1 {x} {cy + 3} Z")
+            : FormattableString.Invariant($"M {x + 5} {cy - 13} A 5 5 0 0 1 {x + 15} {cy - 13} L {x + 15} {cy + 1} A 9.5 9.5 0 1 1 {x + 5} {cy + 1} Z"));
+        c.DrawPath(icon, _shadow);
+        using (var p = new SKPaint { IsAntialias = true, Color = color }) c.DrawPath(icon, p);
+        Outlined(c, name, x + 34, cy + 12, f, color);
     }
 
-    public override void Dispose() { _frame?.Dispose(); _codec?.Dispose(); _data?.Dispose(); base.Dispose(); }
+    /// <summary>Text over a soft dark edge, so it reads over any picture.</summary>
+    void Outlined(SKCanvas c, string text, float x, float y, SKFont font, SKColor color)
+    {
+        c.DrawText(text, x, y, SKTextAlign.Left, font, _shadow);
+        using var p = new SKPaint { IsAntialias = true, Color = color };
+        c.DrawText(text, x, y, SKTextAlign.Left, font, p);
+    }
+
+    public override void Dispose() { _frame?.Dispose(); _codec?.Dispose(); _data?.Dispose(); _bold.Dispose(); _shadow.Dispose(); base.Dispose(); }
 }
