@@ -2,7 +2,7 @@
 
 Versions follow semantic versioning. Below 1.0 anything may still change.
 
-## Unreleased
+## 0.3.0 - 2026-12-22
 - Colour variant "Purple only".
 
 ## 0.2.2 - 2026-12-22
