@@ -13,7 +13,9 @@ Before a phase, read its steps: `.claude/skills/<design|dev|qa>/SKILL.md` (plain
 1. **Design** (`design`) - spec line in `docs/SPEC.md`, short design, ADR only if costly to undo. Overview: `docs/DESIGN.md`.
    New designs and UI changes: show a picture or sketch first and ask; implement only after the user's OK.
 2. **Dev** (`dev`) - reproduce, smallest diff, one topic per commit.
-3. **QA** (`qa`) - `tools\qa.ps1` plus the manual checks of the spec.
+3. **QA** (`qa`) - `tools\qa.ps1` plus the manual checks of the spec. Test designs with mocked temperatures
+   (previews), not by loading the PC. The load test (`tools\loadtest.ps1 -Priority High`) is only for changes to the
+   communication with the display.
 4. **Deploy** - see below.
 
 ## Build and deploy
@@ -22,7 +24,6 @@ Before a phase, read its steps: `.claude/skills/<design|dev|qa>/SKILL.md` (plain
     .\tools\build.ps1                     # -> dist\
     Start-ScheduledTask ttdisplay
     Get-Content work\ttdisplay.log -Tail 5
-    .\tools\loadtest.ps1 -Priority High    # after changes to the frame loop or drawing
 Autostart or task settings changed: run `tools\install_task.ps1` elevated.
 That is the developer setup (the task runs `dist\`). Installed setup: `tools\setup.ps1 [install|uninstall]`
 (Program Files, asks for admin rights).
