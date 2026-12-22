@@ -12,7 +12,7 @@ namespace TtDisplay;
 static class ConfigDialog
 {
     const string Task = "ttdisplay";
-    const int IdOk = 1, IdCancel = 2, IdDesigns = 100, IdAutostart = 200, IdStartStop = 300, IdStatus = 301, IdGif = 303, IdColors = 304;
+    const int IdOk = 1, IdCancel = 2, IdDesigns = 100, IdAutostart = 200, IdStartStop = 300, IdStatus = 301, IdGif = 303, IdColors = 304, IdUpdate = 305;
     const uint Child = 0x40000000 | 0x10000000, TabStop = 0x10000, Group = 0x20000;   // WS_CHILD | WS_VISIBLE
 
     delegate nint WndProc(nint hwnd, uint msg, nint wp, nint lp);
@@ -108,12 +108,54 @@ static class ConfigDialog
         var colorsBefore = colors;
         var ok = false;
 
+        // asked in the background, so that the window opens at once; the button appears when there is something newer
+        var check = Update.Possible ? System.Threading.Tasks.Task.Run(Update.Newer) : null;
+        System.Threading.Tasks.Task<string>? download = null;
+        Update.Release? newer = null;
+        void ShowUpdate(nint hwnd)
+        {
+            var button = GetDlgItem(hwnd, IdUpdate);
+            if (check?.IsCompleted == true)
+            {
+                newer = check.Result;
+                check = null;
+                if (newer != null)
+                {
+                    SetWindowTextW(button, $"Update to {newer.Version}");
+                    ShowWindow(button, 5);
+                }
+            }
+            if (download?.IsCompleted != true) return;
+            var done = download;
+            download = null;
+            try
+            {
+                Update.Install(done.GetAwaiter().GetResult());
+                ok = true;                                    // keep what was chosen
+                DestroyWindow(hwnd);                          // the setup replaces this program
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or Win32Exception)
+            {
+                MessageBoxW(hwnd, "Not updated.\n" + e.Message, "TT Display", 0x30);
+                SetWindowTextW(button, $"Update to {newer!.Version}");
+                EnableWindow(button, 1);
+            }
+        }
+
         WndProc proc = (hwnd, msg, wp, lp) =>
         {
-            if (msg == 0x113) { ShowState(hwnd); return 0; }  // WM_TIMER
+            if (msg == 0x113) { ShowState(hwnd); ShowUpdate(hwnd); return 0; }  // WM_TIMER
             if (msg == 0x111)                                 // WM_COMMAND
             {
                 var id = (int)(wp & 0xFFFF);
+                if (id == IdUpdate && newer is { } release && MessageBoxW(hwnd,
+                        $"Install version {release.Version}?\n\nDownloads {release.Size / 1048576.0:0} MB from GitHub, asks for admin rights and closes this window.",
+                        "TT Display", 0x21) == 1)             // MB_OKCANCEL | MB_ICONQUESTION, IDOK
+                {
+                    EnableWindow(GetDlgItem(hwnd, IdUpdate), 0);
+                    SetWindowTextW(GetDlgItem(hwnd, IdUpdate), "Downloading...");
+                    download = System.Threading.Tasks.Task.Run(() => Update.Fetch(release));
+                }
                 if (id == IdDesigns && (wp >> 16) == 1) Select((int)SendMessageW(lp, 0x188, 0, 0));   // LBN_SELCHANGE, LB_GETCURSEL
                 if (id == IdGif && ChooseGif(hwnd))
                 {
@@ -175,7 +217,8 @@ static class ConfigDialog
         }
 
         picture = Add("STATIC", "", 0xE, 20, 25, 280, 280, 0);    // SS_BITMAP
-        Add("STATIC", $"Version {App.Version}", 0, 20, height - 32, 200, 20, 0);
+        Add("STATIC", $"Version {App.Version}", 0, 20, height - 42, 100, 20, 0);
+        ShowWindow(Add("BUTTON", "", TabStop | Group, 130, height - 50, 150, 30, IdUpdate), 0);   // hidden until needed
         Add("STATIC", "Design (preview with sample values)", 0, 325, 28, 280, 22, 0);
         // WS_BORDER | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT
         var list = Add("LISTBOX", "", 0x00800000 | 0x00200000 | 0x1 | 0x100 | TabStop | Group, 325, 55, 280, 195, IdDesigns);
