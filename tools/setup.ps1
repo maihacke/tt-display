@@ -4,6 +4,7 @@
 param(
     [ValidateSet('install', 'uninstall')][string]$Action = 'install',
     [switch]$Purge,
+    [switch]$Elevated,      # set by the script itself: never ask for admin rights a second time
     # filled in before elevating, so that they belong to the user even if another account confirms the prompt
     [string]$User = "$env:USERDOMAIN\$env:USERNAME",
     [string]$Programs = [Environment]::GetFolderPath('Programs'),
@@ -15,14 +16,23 @@ $ErrorActionPreference = 'Stop'
 $dest = Join-Path $env:ProgramW6432 'ttdisplay'
 $uninstallKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ttdisplay'
 
-$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
+# the built-in role, not the group name: that one is translated ("Administratoren" on German Windows)
+$me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+$admin = $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $admin -and $Elevated) {
+    "TT Display: FAILED: still no admin rights after asking for them" | Set-Content $Transcript
+    exit 1
+}
 if (-not $admin) {
-    $a = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" $Action -User `"$User`" -Programs `"$Programs`" -Config `"$Config`" -Data `"$Data`" -Transcript `"$Transcript`""
+    $a = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" $Action -Elevated -User `"$User`" -Programs `"$Programs`" -Config `"$Config`" -Data `"$Data`" -Transcript `"$Transcript`""
     if ($Purge) { $a += ' -Purge' }
     Remove-Item $Transcript -ErrorAction SilentlyContinue
     Start-Process powershell.exe -ArgumentList $a -Verb RunAs -Wait
-    if (Test-Path $Transcript) { Get-Content $Transcript | Where-Object { $_ -match '^TT Display:' } }
-    else { 'TT Display: nothing was done (not confirmed?)' }
+    $said = if (Test-Path $Transcript) { @(Get-Content $Transcript | Where-Object { $_ -match '^TT Display:' }) }
+            else { @('TT Display: nothing was done (not confirmed?)') }
+    $said
+    # started with a right-click the window closes at once: keep it open when there is something to read
+    if ($said -match 'note:|FAILED|nothing was done') { Read-Host 'Press Enter to close' | Out-Null }
     return
 }
 

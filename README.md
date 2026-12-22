@@ -19,16 +19,38 @@ Nothing else has been tested. Other coolers, including other Thermaltake LCD mod
 
 ## Requirements
 - Windows 11, x64
-- [PawnIO driver](https://pawnio.eu) for the CPU temperature
+- The [PawnIO driver](https://pawnio.eu), installed separately, for the CPU temperature
 - TT RGB Plus closed (both programs write to the same display)
 - OpenRGB (for RGB lighting) and FanControl can run at the same time
 
 Running it needs no .NET installation.
 
-## Install, update, uninstall
-Unzip the release and run `setup.ps1` (right-click, "Run with PowerShell"); Windows asks for admin rights.
-It installs into Program Files and starts the tool at logon. Running a newer version's `setup.ps1` updates it.
-To uninstall: Windows Settings, "Installed apps", TT Display (or `setup.ps1 uninstall`).
+## Install
+1. **Install PawnIO** from [pawnio.eu](https://pawnio.eu). TT Display does not include it. Without this driver
+   everything else works, but the CPU temperature shows `--`.
+2. **Close TT RGB Plus** and switch off its automatic start.
+3. **Download** `ttdisplay-<version>.zip` from the [latest release](https://github.com/maihacke/tt-display/releases/latest)
+   and unzip it.
+4. **Run the setup:** open the unzipped folder in Explorer, type `powershell` into the address bar, press Enter and run
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1
+   ```
+
+   Windows asks for admin rights; confirm. The setup installs into Program Files, starts the tool and starts it again
+   at every logon. Read its last lines: it says if PawnIO is missing or TT RGB Plus is still running.
+5. **Choose a design** in the Start menu under "TT Display Settings".
+
+The program is not signed, so Windows may warn about it.
+
+| Problem | What to do |
+|---|---|
+| CPU temperature shows `--` | Install PawnIO, then run the setup again |
+| The picture flickers or does not change | Close TT RGB Plus |
+| The setup keeps opening new windows (0.2.0 on non-English Windows) | Use a newer release |
+
+**Update:** run the `setup.ps1` of the new version; your settings stay.
+**Uninstall:** Windows Settings, "Installed apps", TT Display (or `setup.ps1 uninstall`).
 
 ## Settings
 Start menu, "TT Display Settings" (or `ttdisplay.exe --config`):

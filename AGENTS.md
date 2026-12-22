@@ -31,6 +31,7 @@ That is the developer setup (the task runs `dist\`). Installed setup: `tools\set
 Note changes under `## Unreleased` in `CHANGELOG.md`, commit, then:
 `tools\release.ps1 patch|minor|major` (version, checks, zip, private-content scan, commit and tag; local only), then
 `tools\release.ps1 publish` (push and GitHub release; asks first). **Only run `publish` after the user's explicit yes.**
+Agents ask in the chat: show what goes out and where, and after the yes run `publish -Confirmed`; never pass it before.
 Rollback: `git checkout <commit> -- src tools`, build again.
 
 ## Guard rails

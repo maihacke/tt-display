@@ -1,8 +1,9 @@
 # Release in two steps. Nothing leaves the PC before the second one is confirmed.
 #   release.ps1 patch|minor|major   raise the version, check, package, scan, commit and tag (local only)
 #   release.ps1 publish             show what goes out, ask, then push master and the tag and create the GitHub release
+#     -Confirmed                    skip the question: for an agent that already has the yes in its chat
 # Extra strings that must never be published (serial numbers, names): work\private.txt, one per line, not in git.
-param([Parameter(Mandatory)][ValidateSet('patch', 'minor', 'major', 'publish')][string]$Step)
+param([Parameter(Mandatory)][ValidateSet('patch', 'minor', 'major', 'publish')][string]$Step, [switch]$Confirmed)
 Set-Location (Split-Path $PSScriptRoot)
 $repo = 'maihacke/tt-display'
 $url = "https://github.com/$repo.git"
@@ -106,7 +107,7 @@ if ($hits) { $hits | Select-Object -First 20 | Write-Host; Stop-Release 'private
 
 Write-Host "To $repo ($visibility): master and tag $tag, and a release with $zip"
 Write-Host (Get-Content $notes -Raw)
-if ((Read-Host 'Type yes to publish') -ne 'yes') { Stop-Release 'not confirmed, nothing published' }
+if (-not $Confirmed -and (Read-Host 'Type yes to publish') -ne 'yes') { Stop-Release 'not confirmed, nothing published' }
 
 git push --atomic $url master:main "refs/tags/$tag"
 if ($LASTEXITCODE) { Stop-Release 'push failed, nothing released' }
