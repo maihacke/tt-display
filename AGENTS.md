@@ -8,6 +8,12 @@ ttdisplay drives a TT 2.1" round LCD (USB 264A:233C). C# tool in `src/`.
 - Evidence before fixes: reproduce or measure first, then change, then measure again.
 - Say what was not tested.
 
+## README
+- Write for end users. Technical details belong only in a `Development` section at the end.
+- Installation comes first, with manual steps; it is what most readers look for.
+- Keep it short and uncluttered: no feature lists or detail a user does not need to act on.
+- Keep the credits to the projects this builds on.
+
 ## Loop
 Before a phase, read its steps: `.claude/skills/<design|dev|qa>/SKILL.md` (plain Markdown, for any agent).
 1. **Design** (`design`) - spec line in `docs/SPEC.md`, short design, ADR only if costly to undo. Overview: `docs/DESIGN.md`.
